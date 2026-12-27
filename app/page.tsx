@@ -15,6 +15,7 @@ import { getSiteSettings } from "../lib/site-settings";
 import { getPublicSiteUrl } from "../lib/runtime-env";
 import { ViewTracker, TrackedLink } from "./components/AnalyticsClient";
 import { BrandIcon } from "./components/BrandIcon";
+import "./profile.css";
 
 const linkIcons = {
   code: Code2,
@@ -43,6 +44,10 @@ export default async function Home() {
   ];
   const activeLinks = links.filter((item) => item.isActive);
   const activeProducts = products.filter((item) => item.isActive);
+  // Keep new edits from the profile admin intact.
+  const intro = settings.intro.trim() === "I build full-stack software, AI-powered applications, API integrations, internal business tools, and automated workflows that solve practical product and operational problems."
+    ? "I build apps and automate everyday work with AI."
+    : settings.intro;
   const pageStyle = { "--blue": settings.accentColor } as CSSProperties;
   const structuredData = {
     "@context": "https://schema.org",
@@ -74,7 +79,7 @@ export default async function Home() {
               <p className="profile-kicker">Hello, I&apos;m</p>
               <h1 id="profile-name">{settings.displayName}</h1>
               <p className="profile-role">{settings.headline}</p>
-              <p className="profile-intro">{settings.intro}</p>
+              <p className="profile-intro">{intro}</p>
             </div>
             {settings.showCv ? <Link className="cv-button" href="/cv"><FileText size={17} /><span>View CV</span></Link> : null}
           </div>

@@ -1,0 +1,22 @@
+/* Profile only. Keep the CV and admin pages independent. */
+.link-page .profile-copy h1 { text-wrap: balance; line-height: 1.09; }
+.link-page .profile-intro { font-size: .91rem; line-height: 1.5; text-wrap: pretty; max-width: 37ch; }
+.link-page .link-list { gap: 14px; }
+.link-page .card-copy small { line-height: 1.48; text-wrap: pretty; }
+.link-page .link-card { min-height: 86px; }
+.link-page .link-card .card-arrow { color: var(--blue, #2563eb); }
+.link-page a:focus-visible { outline: 3px solid var(--blue, #2563eb); outline-offset: 4px; }
+@media (max-width: 540px) {
+  .link-page .profile-intro { max-width: none; font-size: .87rem; }
+  .link-page .link-list { gap: 10px; }
+  .link-page .link-card { min-height: 80px; padding-block: 14px; }
+  .link-page .card-copy { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-page .card-arrow { transition: transform .18s ease-out; }
+  .link-page .link-card:is(:hover, :focus-visible) .card-arrow { transform: translate(2px,-2px); }
+  .link-page .link-card:active { transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-page a, .link-page a * { transform: none !important; transition: none !important; }
+}
