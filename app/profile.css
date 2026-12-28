@@ -6,14 +6,32 @@
 .link-page .link-card { min-height: 86px; }
 .link-page .link-card .card-arrow { color: var(--blue, #2563eb); }
 .link-page a:focus-visible { outline: 3px solid var(--blue, #2563eb); outline-offset: 4px; }
+.link-page .profile-role { font-size: .875rem; line-height: 1.4; text-wrap: balance; }
+.link-page .profile-intro, .link-page .card-copy small { color: color-mix(in srgb, var(--muted) 80%, var(--ink)); }
+.link-page .card-copy strong { font-size: 1rem; line-height: 1.23; }
+.link-page .card-copy small { font-size: .8125rem; }
+.link-page .social-button svg { width: 21px; height: 21px; }
+.link-page .social-button:not(.social-pending):is(:hover,:focus-visible) {
+  color: var(--blue); background: color-mix(in srgb,var(--blue) 6%,white);
+}
+.link-page .card-icon { border-color: color-mix(in srgb,var(--blue) 12%,transparent); }
+.link-page .link-card:is(:hover,:focus-visible) .card-arrow { color: white; background: var(--blue); }
 @media (max-width: 540px) {
   .link-page .profile-intro { max-width: none; font-size: .87rem; }
   .link-page .link-list { gap: 10px; }
-  .link-page .link-card { min-height: 80px; padding-block: 14px; }
+  .link-page .link-card { min-height: 84px; padding-block: 14px; gap: 10px; }
+  .link-page .card-copy strong { font-size: .9375rem; }
+  .link-page .card-copy small { font-size: .78rem; line-height: 1.42; }
+  .link-page .profile-role { font-size: .79rem; }
+  .link-page .profile-main { row-gap: 12px; }
+  .link-page .social-row-wide { margin-top: 16px; padding-top: 16px; }
+  .link-page .social-button { min-height: 44px; height: auto; border-radius: 13px; }
   .link-page .card-copy { min-width: 0; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .link-page .card-arrow { transition: transform .18s ease-out; }
+  .link-page .card-arrow { transition: transform .18s ease-out, background-color .18s, color .18s; }
+  .link-page .social-button svg { transition: transform .18s ease-out; }
+  .link-page a.social-button:is(:hover,:focus-visible) svg { transform: scale(1.1); }
   .link-page .link-card:is(:hover, :focus-visible) .card-arrow { transform: translate(2px,-2px); }
   .link-page .link-card:active { transform: scale(.985); }
 }
