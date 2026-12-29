@@ -18,7 +18,7 @@ import {
   Upload,
   UserRound,
 } from "lucide-react";
-import Link from "next/link";
+
 import { useState } from "react";
 import type { AnalyticsSummary } from "../../lib/analytics";
 import type { Product, ProfileLink } from "../../lib/content-data";
@@ -61,7 +61,7 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
   const [cv, setCv] = useState(initialCv);
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<"profile" | "favicon" | "resume" | "">("");
+  const [uploading, setUploading] = useState<"profile" | "favicon" | "resume" | "product" | "">("");
 
   function setSetting<K extends keyof SiteSettings>(field: K, value: SiteSettings[K]) {
     setSettings((current) => ({ ...current, [field]: value }));
@@ -114,7 +114,7 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
     setCv((current) => ({ ...current, education: current.education.map((item, itemIndex) => itemIndex === index ? { ...item, ...patch } : item) }));
   }
 
-  async function uploadMedia(kind: "profile" | "favicon" | "resume", file?: File) {
+  async function uploadMedia(kind: "profile" | "favicon" | "resume" | "product", file?: File, productId?: string) {
     if (!file) return;
     setUploading(kind);
     setStatus("");
@@ -126,6 +126,10 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
       const result = (await response.json()) as { message?: string; url?: string };
       if (!response.ok || !result.url) {
         setStatus(result.message ?? "The upload could not be completed.");
+      } else if (kind === "product") {
+        const imageUrl = result.url;
+        setProducts(items => items.map(item => item.id === productId ? { ...item, imageUrl } : item));
+        setStatus("Image uploaded. Save changes to show it on your site.");
       } else {
         const setting = kind === "profile" ? "profileImageUrl" : kind === "favicon" ? "faviconUrl" : "resumeUrl";
         const label = kind === "profile" ? "Profile photo" : kind === "favicon" ? "Favicon" : "Résumé PDF";
@@ -174,7 +178,7 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
             <span>Signed in as {username}</span>
           </div>
           <div className="admin-actions">
-            <Link href="/" target="_blank" rel="noreferrer">View site <ExternalLink size={14} /></Link>
+            <a href="https://links.barnx.xyz/" target="_blank" rel="noreferrer">View site <ExternalLink size={14} /></a>
             <button type="button" onClick={logout}><LogOut size={14} /> Log out</button>
           </div>
         </header>
@@ -195,7 +199,7 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
           <section className="admin-panel">
             <div className="admin-panel-topbar">
               <div><span>{activeTab.toUpperCase()}</span><h2>{navigation.find((item) => item.id === activeTab)?.label}</h2></div>
-              {activeTab !== "analytics" && activeTab !== "overview" ? <button className="admin-save-button" type="button" onClick={saveAll} disabled={saving}><Save size={15} /> {saving ? "Saving…" : "Save changes"}</button> : null}
+              {activeTab !== "analytics" && activeTab !== "overview" ? <button className="admin-save-button" type="button" onClick={saveAll} disabled={saving || Boolean(uploading)}><Save size={15} /> {saving ? "Saving…" : "Save changes"}</button> : null}
             </div>
             {status ? <p className="admin-global-status" aria-live="polite">{status}</p> : null}
 
@@ -269,7 +273,29 @@ export function AdminDashboard({ initialSettings, initialLinks, initialProducts,
 
             {activeTab === "product" ? (
               <div className="admin-tab-content admin-form-stack">
-                {products.map((product, index) => <article className="admin-product-editor" key={product.id}><div className="admin-field-grid two-columns"><Field label="Product title" value={product.title} onChange={(value) => updateProduct(index, "title", value)} /><Field label="Small label" value={product.label} onChange={(value) => updateProduct(index, "label", value)} /></div><label className="admin-wide-field">Description<textarea rows={3} value={product.description} onChange={(event) => updateProduct(index, "description", event.target.value)} /></label><div className="admin-field-grid two-columns"><Field label="Store URL" type="url" value={product.url} onChange={(value) => updateProduct(index, "url", value)} /><Field label="Button text" value={product.buttonText} onChange={(value) => updateProduct(index, "buttonText", value)} /></div><label className="admin-checkbox-row"><input type="checkbox" checked={product.isActive} onChange={(event) => updateProduct(index, "isActive", event.target.checked)} /><span><strong>Show this product</strong><small>Hide it without deleting its details.</small></span></label></article>)}
+                {products.map((product, index) => <article className="admin-product-editor" key={product.id}>
+                  <div className="offer-image">
+                    {product.imageUrl ? <img src={product.imageUrl} alt="Product preview" /> : <span aria-hidden="true">{product.title.charAt(0).toUpperCase()}</span>}
+                    <div>
+                      <strong>Product image</strong>
+                      <small>Optional · Square JPG, PNG or WebP up to 4 MB. Without an image, the icon stays.</small>
+                      <div className="offer-actions">
+                        <label className="admin-upload-button"><Upload size={14} /> {uploading === "product" ? "Uploading…" : product.imageUrl ? "Replace image" : "Upload image"}
+                          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving || Boolean(uploading)} onChange={(event) => {
+                            const file = event.currentTarget.files?.[0];
+                            event.currentTarget.value = "";
+                            if (file && file.size > 4 * 1024 * 1024) return setStatus("Choose an image up to 4 MB.");
+                            void uploadMedia("product", file, product.id);
+                          }} />
+                        </label>
+                        {product.imageUrl ? <button type="button" disabled={saving || Boolean(uploading)} onClick={() => {
+                          updateProduct(index, "imageUrl", "");
+                          setStatus("Save changes to switch back to the icon.");
+                        }}>Use icon</button> : null}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="admin-field-grid two-columns"><Field label="Product title" value={product.title} onChange={(value) => updateProduct(index, "title", value)} /><Field label="Small label" value={product.label} onChange={(value) => updateProduct(index, "label", value)} /></div><label className="admin-wide-field">Description<textarea rows={3} value={product.description} onChange={(event) => updateProduct(index, "description", event.target.value)} /></label><div className="admin-field-grid two-columns"><Field label="Store URL" type="url" value={product.url} onChange={(value) => updateProduct(index, "url", value)} /><Field label="Button text" value={product.buttonText} onChange={(value) => updateProduct(index, "buttonText", value)} /></div><label className="admin-checkbox-row"><input type="checkbox" checked={product.isActive} onChange={(event) => updateProduct(index, "isActive", event.target.checked)} /><span><strong>Show this product</strong><small>Hide it without deleting its details.</small></span></label></article>)}
               </div>
             ) : null}
 

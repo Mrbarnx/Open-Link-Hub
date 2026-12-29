@@ -20,6 +20,7 @@ export type Product = {
   description: string;
   url: string;
   buttonText: string;
+  imageUrl?: string;
   isActive: boolean;
   sortOrder: number;
 };
@@ -54,13 +55,13 @@ export async function getProfileLinks(): Promise<ProfileLink[]> {
 export async function getProducts(): Promise<Product[]> {
   try {
     const result = await getD1Binding().prepare(
-      "SELECT id, label, title, description, url, button_text, is_active, sort_order FROM products ORDER BY sort_order ASC, created_at ASC",
+      "SELECT id, label, title, description, url, button_text, is_active, sort_order, (SELECT setting_value FROM site_settings WHERE setting_key='product_image:' || products.id) AS image_url FROM products ORDER BY sort_order ASC, created_at ASC",
     ).all<Record<string, unknown>>();
     const rows = (result.results ?? []) as Array<Record<string, unknown>>;
     if (!rows.length) return defaultProducts;
     return rows.map((row) => ({
       id: String(row.id), label: String(row.label), title: String(row.title), description: String(row.description),
-      url: String(row.url), buttonText: String(row.button_text), isActive: Boolean(row.is_active), sortOrder: Number(row.sort_order),
+      url: String(row.url), buttonText: String(row.button_text), imageUrl: validImage(row.image_url) ? row.image_url : "", isActive: Boolean(row.is_active), sortOrder: Number(row.sort_order),
     }));
   } catch {
     return defaultProducts;
@@ -87,6 +88,11 @@ export async function replaceProducts(products: Product[]) {
     statements.push(db.prepare(
       "INSERT INTO products (id, label, title, description, url, button_text, is_active, sort_order, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).bind(product.id, product.label, product.title, product.description, product.url, product.buttonText, product.isActive ? 1 : 0, product.sortOrder, now, now));
+    if (product.imageUrl !== undefined) {
+      statements.push(db.prepare(
+        "INSERT INTO site_settings (setting_key, setting_value, updated_at) VALUES (?, ?, ?) ON CONFLICT(setting_key) DO UPDATE SET setting_value=excluded.setting_value, updated_at=excluded.updated_at",
+      ).bind("product_image:" + product.id, product.imageUrl, now));
+    }
   }
   await db.batch(statements);
 }
@@ -108,6 +114,10 @@ export function parseLinks(value: unknown): ProfileLink[] | null {
   return parsed;
 }
 
+function validImage(input: unknown): input is string {
+  return typeof input === "string" && /^\/api\/media\/product\?v=[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(input);
+}
+
 export function parseProducts(value: unknown): Product[] | null {
   if (!Array.isArray(value) || value.length > 4) return null;
   const parsed: Product[] = [];
@@ -120,7 +130,9 @@ export function parseProducts(value: unknown): Product[] | null {
     const url = typeof input?.url === "string" ? input.url.trim() : "";
     const buttonText = typeof input?.buttonText === "string" ? input.buttonText.trim() : "";
     if (!id || label.length < 2 || label.length > 60 || title.length < 2 || title.length > 90 || description.length > 220 || buttonText.length < 2 || buttonText.length > 40 || !isAllowedUrl(url, false)) return null;
-    parsed.push({ id, label, title, description, url, buttonText, isActive: input.isActive !== false, sortOrder: index });
+    const imageUrl = input.imageUrl;
+    if (parsed.some(p => p.id === id) || (imageUrl !== undefined && imageUrl !== "" && !validImage(imageUrl))) return null;
+    parsed.push({ id, label, title, description, url, buttonText, imageUrl, isActive: input.isActive !== false, sortOrder: index });
   }
   return parsed;
 }

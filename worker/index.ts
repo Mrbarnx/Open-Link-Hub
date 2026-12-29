@@ -18,6 +18,7 @@ const worker = {
     const response = await handler.fetch(request, env, ctx);
     const secured = new Response(response.body, response);
     const headers = secured.headers;
+    if (url.pathname === "/" || url.pathname === "/cv") headers.set("Cache-Control", "no-store");
     headers.set("X-Content-Type-Options", "nosniff");
     // The public profile may be previewed only inside the Barnx portfolio.
     // Admin and API routes remain impossible to frame.

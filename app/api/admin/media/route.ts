@@ -30,14 +30,19 @@ export async function POST(request: NextRequest) {
     const form = await request.formData();
     const kind = form.get("kind");
     const file = form.get("file");
-    if (!(file instanceof File) || (kind !== "profile" && kind !== "favicon" && kind !== "resume")) {
+    if (!(file instanceof File) || (kind !== "product" && kind !== "profile" && kind !== "favicon" && kind !== "resume")) {
       return NextResponse.json({ message: "Choose a valid file." }, { status: 400 });
     }
 
     const bytes = new Uint8Array(await file.arrayBuffer());
-    if (kind === "profile") {
+    if (kind === "profile" || kind === "product") {
       if (bytes.length > 4 * 1024 * 1024 || !PHOTO_TYPES.has(file.type) || !isImage(bytes, file.type)) {
         return NextResponse.json({ message: "Use a JPG, PNG or WebP image smaller than 4 MB." }, { status: 400 });
+      }
+      if (kind === "product") {
+        const id = crypto.randomUUID();
+        await getR2Binding().put("products/" + id, bytes, { httpMetadata: { contentType: file.type } });
+        return NextResponse.json({ ok: true, url: "/api/media/product?v=" + id });
       }
       await getR2Binding().put("profile/current", bytes, {
         httpMetadata: { contentType: file.type },
@@ -75,6 +80,7 @@ function isPdf(bytes: Uint8Array): boolean {
 }
 
 function isImage(bytes: Uint8Array, type: string): boolean {
+  if (bytes.length < 12) return false;
   if (type === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   if (type === "image/png") return bytes.slice(0, 8).every((byte, index) => byte === [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a][index]);
   if (type === "image/webp") {

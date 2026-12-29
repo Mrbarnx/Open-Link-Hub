@@ -124,7 +124,7 @@ export default async function Home() {
             <div className="product-list">
               {activeProducts.map((product) => (
                 <TrackedLink className="product-card" href={product.url} key={product.id} targetId={`product:${product.id}`} target="_blank" rel="noreferrer">
-                  <div className="product-visual" aria-hidden="true"><span>{product.title.charAt(0).toUpperCase()}</span><i /><i /><i /></div>
+                  <div className="product-visual" aria-hidden="true">{product.imageUrl ? <img src={product.imageUrl} alt="" /> : <><span>{product.title.charAt(0).toUpperCase()}</span><i /><i /><i /></>}</div>
                   <div className="product-copy"><span className="product-label"><ShoppingBag size={13} /> {product.label}</span><h3>{product.title}</h3><p>{product.description}</p><span className="product-action">{product.buttonText} <ArrowUpRight size={16} /></span></div>
                 </TrackedLink>
               ))}

@@ -738,3 +738,16 @@ a { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+.product-visual > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; }
+.offer-image { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:18px; }
+.offer-image > img, .offer-image > span { width:88px; height:88px; object-fit:cover; display:grid; place-items:center; border-radius:16px; background:#2145eb; color:white; font-size:32px; font-weight:800; }
+.offer-image > div { flex:1 1 205px; }
+.offer-image small { display:block; margin:5px 0 10px; line-height:1.5; color:#555e70; }
+.offer-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.offer-actions button { font:inherit; color:#2343bf; cursor:pointer; background:none; border:none; padding:8px; }
+.offer-actions .admin-upload-button { position:relative; overflow:hidden; transition:filter .16s ease; }
+.offer-actions .admin-upload-button:hover { filter:brightness(.93); }
+.offer-actions .admin-upload-button:focus-within { outline:2px solid #2545d4; outline-offset:3px; }
+.offer-actions .admin-upload-button input { display:block; position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+@media (prefers-reduced-motion: reduce) { .offer-actions .admin-upload-button { transition:none; } }
