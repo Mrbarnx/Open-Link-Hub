@@ -16,6 +16,7 @@ import { getPublicSiteUrl } from "../lib/runtime-env";
 import { ViewTracker, TrackedLink } from "./components/AnalyticsClient";
 import { BrandIcon } from "./components/BrandIcon";
 import "./profile.css";
+import "./directory.css";
 
 const linkIcons = {
   code: Code2,
@@ -42,11 +43,19 @@ export default async function Home() {
     { icon: <BrandIcon brand="tiktok" />, label: "TikTok", href: settings.tiktokUrl },
     { icon: <Mail size={21} strokeWidth={2} />, label: "Email", href: settings.email ? `mailto:${settings.email}` : "" },
   ];
-  const activeLinks = links.filter((item) => item.isActive);
-  const activeProducts = products.filter((item) => item.isActive);
+  const portfolio = "https://barnx.indevs.in";
+  const barnx = settings.githubUrl.replace(/\/$/, "").toLowerCase() === "https://github.com/mrbarnx";
+  const activeLinks = links.filter(item => item.isActive && (!barnx || item.url.toLowerCase().replace(/\/$/, "") !== settings.githubUrl.toLowerCase().replace(/\/$/, "")))
+    .sort((a,b) => barnx ? Number(b.title === "Start a project") - Number(a.title === "Start a project") : 0);
+  const activeProducts = products.filter(item => item.isActive);
+  const featured = [
+    ["CutDispatch", "Plan and schedule your social posts in one place.", "https://cutdispatch.online/", "Pilot"],
+    ["Barnx Relay", "Save a clip with your notes and revisit the idea on your PC.", portfolio + "/relay", "Windows pilot"],
+    ["Beyond AI Slop", "Turn a generic AI draft into work that sounds like you.", "https://content.barnx.xyz/", "Preview"],
+  ].filter(([, ,url]) => !products.some(p => p.url.replace(/\/$/,"") === url.replace(/\/$/,"")));
   // Keep new edits from the profile admin intact.
   const intro = settings.intro.trim() === "I build full-stack software, AI-powered applications, API integrations, internal business tools, and automated workflows that solve practical product and operational problems."
-    ? "I build apps and automate everyday work with AI."
+    ? "I build web, mobile and desktop apps for small teams. I can automate the repetitive work behind your product and make a launch video that shows it in action."
     : settings.intro;
   const pageStyle = { "--blue": settings.accentColor } as CSSProperties;
   const structuredData = {
@@ -96,13 +105,13 @@ export default async function Home() {
                 rel={social.href.startsWith("http") ? "noreferrer" : undefined}
               >{social.icon}</TrackedLink>
             ) : (
-              <span className="social-button social-pending" key={social.label} aria-label={`${social.label} link not configured`} title={`${social.label} can be connected in the dashboard`}>{social.icon}</span>
+              null
             ))}
           </div>
         </section>
 
         <section className="content-section" aria-labelledby="links-heading">
-          <div className="section-title-row"><div><span>01</span><h2 id="links-heading">Important links</h2></div><p>Explore and connect</p></div>
+          <div className="section-title-row"><div><span>01</span><h2 id="links-heading">Start here</h2></div><p>Links & resources</p></div>
           <div className="link-list">
             {activeLinks.map((item) => {
               const Icon = linkIcons[item.icon];
@@ -118,9 +127,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {activeProducts.length ? (
+        {activeProducts.length || barnx ? (
           <section className="content-section product-section" aria-labelledby="product-heading">
-            <div className="section-title-row"><div><span>02</span><h2 id="product-heading">Product</h2></div><p>Built by {settings.displayName.split(" ")[0]}</p></div>
+            <div className="section-title-row"><div><span>02</span><h2 id="product-heading">Products</h2></div><p>Built by {settings.displayName.split(" ")[0]}</p></div>
             <div className="product-list">
               {activeProducts.map((product) => (
                 <TrackedLink className="product-card" href={product.url} key={product.id} targetId={`product:${product.id}`} target="_blank" rel="noreferrer">
@@ -128,11 +137,18 @@ export default async function Home() {
                   <div className="product-copy"><span className="product-label"><ShoppingBag size={13} /> {product.label}</span><h3>{product.title}</h3><p>{product.description}</p><span className="product-action">{product.buttonText} <ArrowUpRight size={16} /></span></div>
                 </TrackedLink>
               ))}
+              {barnx && featured.map(([title,description,url,state],index) => (
+                <TrackedLink className="bx-offer" key={url} href={url} targetId={"product:"+title.toLowerCase().replaceAll(" ","-")}>
+                  <span className={"bx-symbol mark-"+index} aria-hidden="true">{title[0]}</span>
+                  <span><strong>{title}</strong><small>{state}</small><span>{description}</span></span><ArrowUpRight size={19}/>
+                </TrackedLink>
+              ))}
+              {barnx && <TrackedLink className="bx-all" href={portfolio+"/apps"} targetId="link:apps">Browse all apps & prototypes <ArrowUpRight size={19}/></TrackedLink>}
             </div>
           </section>
         ) : null}
 
-        <footer className="minimal-footer"><span>© {new Date().getFullYear()} {settings.displayName}</span><span>{settings.location}</span></footer>
+        <footer className="minimal-footer"><span>© {new Date().getFullYear()} {settings.displayName}</span><span>{settings.location}</span>{settings.email && <a href={"mailto:"+settings.email}>Get in touch ↗</a>}<a href="#profile-name">Back to top ↑</a></footer>
       </div>
     </main>
   );
