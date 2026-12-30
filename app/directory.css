@@ -17,6 +17,7 @@
 .link-page .content-section{margin-top:24px}
 .link-page .product-card{min-height:0;grid-template-columns:28% 1fr;gap:14px;border-radius:20px;box-shadow:none;padding:14px}
 .link-page .product-visual{min-height:112px;height:auto;border-radius:14px}
+.link-page .product-visual > img.subly-mark{object-fit:scale-down;background:#101729}
 .link-page .product-copy{min-width:0;padding:0}
 .link-page .product-copy h3{font-size:24px;line-height:1.13}
 .link-page .product-copy p{font-size:14px}

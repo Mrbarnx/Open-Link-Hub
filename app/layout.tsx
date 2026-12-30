@@ -6,19 +6,22 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = getPublicSiteUrl();
   const settings = await getSiteSettings();
-  const title = "Open Link Hub — Links, Work & Products";
-  const description = "A customizable link-in-bio, portfolio, CV and product showcase.";
+  const barnx = settings.githubUrl.replace(/\/$/, "").toLowerCase() === "https://github.com/mrbarnx";
+  const siteUrl = barnx ? "https://links.barnx.xyz/" : getPublicSiteUrl();
+  const brand = barnx ? settings.displayName : "Open Link Hub";
+  const title = barnx ? `${brand} · ${settings.headline}` : "Open Link Hub — Links, Work & Products";
+  const description = barnx ? settings.intro : "A customizable link-in-bio, portfolio, CV and product showcase.";
+  const images = barnx && settings.profileImageUrl ? [new URL(settings.profileImageUrl, siteUrl).href] : undefined;
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: title, template: "%s | Open Link Hub" },
+    title: { default: title, template: `%s | ${brand}` },
     description,
-    applicationName: "Open Link Hub",
+    applicationName: brand,
     alternates: { canonical: "/" },
     keywords: ["link in bio", "portfolio", "digital products", "creator links", "resume"],
-    openGraph: { type: "website", url: "/", siteName: "Open Link Hub", title, description },
-    twitter: { card: "summary", title, description },
+    openGraph: { type: "website", url: siteUrl, siteName: brand, title, description, images },
+    twitter: { card: "summary", title, description, images },
     icons: { icon: settings.faviconUrl, shortcut: settings.faviconUrl, apple: settings.faviconUrl },
   };
 }
