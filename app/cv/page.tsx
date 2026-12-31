@@ -1,3 +1,4 @@
+import "../edition.css";
 import { ArrowLeft, ArrowUpRight, Mail } from "lucide-react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export default async function CvPage() {
   ];
 
   return (
-    <main className={`cv-page theme-${settings.backgroundStyle} cards-${settings.cardStyle}`} style={{ "--blue": settings.accentColor } as CSSProperties}>
+    <main className={`cv-page ${settings.githubUrl.replace(/\/$/,"").toLowerCase()==="https://github.com/mrbarnx"?"barnx":""} theme-${settings.backgroundStyle} cards-${settings.cardStyle}`} style={{ "--blue": settings.accentColor } as CSSProperties}>
       <div className="cv-shell">
         <nav className="cv-nav">
           <Link href="/"><ArrowLeft size={16} /> Back to links</Link>
@@ -87,7 +88,7 @@ export default async function CvPage() {
         </section>
 
         <footer className="cv-contact" aria-labelledby="contact-footer-title">
-          <div className="cv-contact-copy"><span>CONTACT FOOTER</span><h2 id="contact-footer-title">Let&apos;s connect</h2></div>
+          <div className="cv-contact-copy"><span>GET IN TOUCH</span><h2 id="contact-footer-title">Let&apos;s connect</h2></div>
           <div className="cv-contact-links" aria-label="Contact links">
             {contactLinks.map((contact) => contact.href ? (
               <TrackedLink className="cv-contact-link" href={contact.href} key={contact.label} targetId={`cv:${contact.label.toLowerCase()}`} aria-label={contact.label} target={contact.href.startsWith("http") ? "_blank" : undefined} rel={contact.href.startsWith("http") ? "noreferrer" : undefined}>{contact.icon}<small>{contact.label}</small></TrackedLink>

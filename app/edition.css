@@ -1,0 +1,87 @@
+/* Barnx public directory and CV. No admin selectors. */
+@font-face{font-family:HubGeist;src:url('/assets/barnx-geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+main.link-page.barnx,main.cv-page.barnx{--ink:#0b0c0d;--muted:#49505a;--blue:#123ff5!important;--edge:#d8dce2;background:#f8f9fa;color:var(--ink);font-family:HubGeist,Arial,sans-serif;min-height:100svh;padding:0;display:block}
+.barnx :is(a,button):focus-visible{outline:3px solid #0b0b0c;outline-offset:4px}
+.barnx .grid-glow,.barnx.link-page:before,.barnx.cv-page:before,.barnx .profile-card:before,.barnx .profile-card:after{display:none}
+.barnx.link-page .link-shell{display:grid;width:min(1180px,90vw);grid-template-columns:minmax(0, .82fr) minmax(0,1fr);gap:0 8%;padding:0;margin:auto;overflow:visible}
+.barnx .hub-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:27px 0;border-bottom:1px solid var(--edge);margin-bottom:46px}
+.hub-top b{display:flex;align-items:center;gap:9px;font-size:25px;letter-spacing:-.06em}
+.hub-top nav{display:flex;gap:26px}
+.hub-top a{display:flex;align-items:center;min-height:44px;font-size:15px;color:inherit;font-weight:550;text-decoration:none;letter-spacing:-.03em}
+.hub-top a:hover{color:var(--blue)}
+.hub-top svg{width:35px;height:35px;fill:var(--blue)}
+.barnx.link-page .profile-card{grid-column:1;grid-row:2/4;position:sticky;align-self:start;top:36px;margin:0;overflow:visible;padding:0}
+.barnx.link-page .profile-main{position:relative;align-items:flex-start;text-align:left;gap:22px}
+.barnx.link-page .profile-mark{width:clamp(120px,12vw,170px);height:auto;aspect-ratio:1;box-shadow:none;border:0}
+.barnx.link-page .profile-copy h1{color:var(--ink);font-weight:680;letter-spacing:-.075em;font-size:clamp(42px,4.55vw,72px);line-height:1.03;margin:0}
+.barnx .profile-copy h1:after,.barnx .cv-heading-copy h1:after{content:'.';color:var(--blue)}
+.barnx.link-page .profile-role{font-size:clamp(20px,2vw,27px);font-weight:490;color:#101113;letter-spacing:-.045em;margin-top:5px}
+.barnx.link-page .profile-intro{font-size:17px;letter-spacing:-.016em;margin:19px 0 0;color:#43474e;text-wrap:pretty;line-height:1.5;max-width:37ch}
+.barnx.link-page .cv-button{border-radius:40px;min-height:46px;color:white;background:#0b0c0d;padding:0 22px;border:0;align-self:start;box-shadow:none;min-width:0;width:auto}
+.barnx.link-page .cv-button:hover{background:var(--blue)}
+.barnx.link-page .social-row{margin:21px 0 0 -8px;justify-content:flex-start;gap:4px}
+.barnx.link-page .social-button{color:#101113;border-radius:50%}
+.barnx.link-page .social-button:hover{color:#fff;background:#123ff5}
+.barnx.link-page .content-section{grid-column:2;margin:0 0 48px;scroll-margin-top:20px}
+.barnx.link-page .section-title-row{margin:0 0 18px}
+.barnx .section-title-row h2{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.06em;color:var(--ink)}
+.barnx .section-title-row div>span,.barnx .section-title-row p{display:none}
+.barnx.link-page :is(.link-list,.product-list){display:grid;grid-template-columns:1fr;gap:0}
+.barnx.link-page :is(.link-card,.bx-offer,.product-card){position:relative;box-shadow:none;border:0;border-bottom:1px solid var(--edge);background:transparent;border-radius:0;padding:20px 4px;display:flex;align-items:center;gap:18px;color:var(--ink);overflow:visible;min-width:0}
+.barnx.link-page .link-card:first-child{background:var(--blue);color:white;border:0;padding:24px 20px;margin-bottom:4px;border-radius:16px}
+.barnx.link-page :is(.card-icon,.bx-symbol,.product-visual){flex:none;width:46px;height:46px;min-height:0;display:grid;place-items:center;background:#e8edff;color:#123ff5;border-radius:12px;box-shadow:none;transform:none;border:0}
+.barnx.link-page .card-icon svg,.barnx.link-page .bx-symbol svg{width:23px;height:23px}
+.barnx.link-page .link-card:first-child :is(.card-icon,.card-arrow){background:none;color:white}
+.barnx.link-page .link-card:first-child .card-icon{border:1px solid #ffffff80;border-radius:50%}
+.barnx.link-page .link-card:first-child .card-copy :is(small,strong){color:#fff}
+.barnx.link-page .card-copy,.barnx .product-copy{flex:1;min-width:0}
+.barnx.link-page :is(.card-copy strong,.bx-offer strong,.product-copy h3){font-size:21px;line-height:1.18;font-weight:620;color:inherit;letter-spacing:-.042em;margin:0 10px 0 0}
+.barnx.link-page :is(.card-copy small,.bx-offer span span,.product-copy p){font-size:15px;font-weight:430;line-height:1.4;margin:5px 0 0;color:var(--muted);letter-spacing:-.012em}
+.barnx.link-page .card-arrow{color:inherit;border:0;background:none;width:auto;height:auto}
+.barnx.link-page .bx-all{background:var(--ink);color:#fff;margin-top:20px;letter-spacing:-.03em;border-radius:14px}
+.barnx.link-page .minimal-footer{margin:0;padding:24px 0;grid-column:1/-1;justify-content:flex-start;gap:8px 26px}
+.barnx .minimal-footer a:first-of-type{margin-left:auto}
+.barnx .product-copy .product-action,.barnx .product-copy .product-label{color:#123cc9}
+.barnx .product-visual img{max-width:100%;max-height:100%;border-radius:10px}
+.barnx .product-copy .product-label{margin:0 0 6px}
+.barnx.cv-page .cv-shell{margin:auto;width:min(1000px,91%);padding:25px 0}
+.barnx.cv-page .cv-header,.barnx.cv-page .cv-section{border:0;box-shadow:none;border-bottom:1px solid var(--edge);border-radius:0;background:none;padding:38px 0}
+.barnx.cv-page .cv-header h1{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.065em}
+.barnx.cv-page .cv-section h3{font-size:clamp(20px,2vw,28px);letter-spacing:-.045em}
+.barnx.cv-page :is(.cv-index,.cv-header h2,.cv-nav a,.profile-kicker){color:#133bd8}
+.barnx.cv-page .cv-contact{background:#101113;color:white;border-radius:18px}
+.barnx.cv-page .cv-contact-copy :is(span,h2){color:#fff}
+.barnx.cv-page .cv-mark{border-radius:50%;box-shadow:none}
+@media(max-width:860px),(max-height:640px){
+ .barnx.link-page .profile-card{position:static}
+}
+@media(max-width:850px){
+ .barnx.link-page .link-shell{display:block;width:min(90vw,600px)}
+ .barnx .hub-top{margin-bottom:26px;padding:10px 0}
+ .hub-top nav{gap:16px}.hub-top a{font-size:14px}.hub-top b{font-size:22px}
+ .barnx.link-page .profile-main{display:grid;grid-template-columns:1fr auto;gap:18px 12px;align-items:center}
+ .barnx.link-page .profile-mark{width:90px;grid-row:1;grid-column:1}
+ .barnx.link-page .profile-copy{grid-column:1/-1;grid-row:2}
+ .barnx.link-page .profile-copy h1{font-size:clamp(37px,10.2vw,54px)}
+ .barnx.link-page .cv-button{grid-area:1/2;align-self:center;padding:0 16px}
+ .barnx.link-page .profile-intro{font-size:16px;margin-top:12px;max-width:none}
+ .barnx.link-page .social-row{margin:14px 0 26px;gap:0;justify-content:space-between;flex-wrap:wrap}
+ .barnx.link-page .social-button{width:clamp(40px,12.7vw,46px);height:44px}
+ .barnx.link-page .content-section{margin-bottom:32px}
+ .barnx.link-page :is(.link-card,.bx-offer,.product-card){gap:12px;padding:17px 0}
+ .barnx.link-page .link-card:first-child{padding:17px 14px}
+ .barnx.link-page :is(.card-copy strong,.bx-offer strong,.product-copy h3){font-size:18px}
+ .barnx.link-page :is(.card-copy small,.bx-offer span span,.product-copy p){font-size:14px}
+ .barnx.link-page .minimal-footer{justify-content:space-between;gap:3px 10px}
+ .barnx .minimal-footer a:first-of-type{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .barnx.link-page .link-card:first-child:hover,.barnx.link-page .bx-all:hover{background:#0a0a0b;transform:translateY(-2px)}
+ .barnx.link-page :is(.link-card:not(:first-child),.bx-offer,.product-card):is(:hover,:focus-visible){color:#123ff5;transform:translateX(4px);box-shadow:none}
+ .barnx.link-page .hub-top svg{animation:turnIn 1s cubic-bezier(.16,.85,.3,1)}
+ .barnx.link-page .hub-top b:hover svg{transform:rotate(45deg)}
+ .barnx.link-page .hub-top svg,.barnx.cv-page a{transition:transform .42s cubic-bezier(.2,.85,.25,1)}
+ .barnx.cv-page a:hover{transform:translateY(-2px)}
+ @keyframes turnIn{from{transform:rotate(-70deg) scale(.6)}}
+}
+@media(prefers-reduced-motion:reduce){.barnx *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

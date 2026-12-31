@@ -1,6 +1,7 @@
+import "./edition.css";
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight,
+  ArrowUpRight, CalendarDays, Layers, PenTool,
   BriefcaseBusiness,
   Code2,
   FileText,
@@ -49,8 +50,8 @@ export default async function Home() {
     .sort((a,b) => barnx ? Number(b.title === "Start a project") - Number(a.title === "Start a project") : 0);
   const activeProducts = products.filter(item => item.isActive);
   const featured = [
-    ["CutDispatch", "Plan and schedule your social posts in one place.", "https://cutdispatch.online/", "Pilot"],
-    ["Barnx Relay", "Save a clip with your notes and revisit the idea on your PC.", portfolio + "/relay", "Windows pilot"],
+    ["CutDispatch", "Turn a folder of clips into a publishing schedule.", "https://cutdispatch.online/", "Pilot"],
+    ["Barnx Relay", "Send a clip from your phone. Find it on your PC with the reason you saved it.", portfolio + "/relay", "Windows pilot"],
     ["Beyond AI Slop", "Turn a generic AI draft into work that sounds like you.", "https://content.barnx.xyz/", "Preview"],
   ].filter(([, ,url]) => !products.some(p => p.url.replace(/\/$/,"") === url.replace(/\/$/,"")));
   // Keep new edits from the profile admin intact.
@@ -69,13 +70,14 @@ export default async function Home() {
   };
 
   return (
-    <main className={`link-page theme-${settings.backgroundStyle} cards-${settings.cardStyle}`} style={pageStyle}>
+    <main className={`link-page ${barnx?"barnx":""} theme-${settings.backgroundStyle} cards-${settings.cardStyle}`} style={pageStyle}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
       <ViewTracker />
       <div className="grid-glow grid-glow-one" aria-hidden="true" />
       <div className="grid-glow grid-glow-two" aria-hidden="true" />
 
       <div className="link-shell">
+        {barnx && <header className="hub-top"><b><svg aria-hidden="true" viewBox="0 0 40 40">{Array.from({length:6},(_,i)=><rect key={i} x="17" y="1" width="6" height="38" rx="1" transform={`rotate(${i*30} 20 20)`}/>)}</svg>Barnx</b><nav aria-label="On this page"><a href="#links-heading">Work with me</a><a href="#product-heading">Products</a></nav></header>}
         <section className="profile-card" aria-labelledby="profile-name">
           <div className="profile-main">
             <div className="profile-mark profile-photo" aria-label={`${settings.displayName} profile photo`}>
@@ -111,7 +113,7 @@ export default async function Home() {
         </section>
 
         <section className="content-section" aria-labelledby="links-heading">
-          <div className="section-title-row"><div><span>01</span><h2 id="links-heading">Start here</h2></div><p>Links & resources</p></div>
+          <div className="section-title-row"><div><span>01</span><h2 id="links-heading">Work with me</h2></div><p>Links & resources</p></div>
           <div className="link-list">
             {activeLinks.map((item) => {
               const Icon = linkIcons[item.icon];
@@ -129,7 +131,7 @@ export default async function Home() {
 
         {activeProducts.length || barnx ? (
           <section className="content-section product-section" aria-labelledby="product-heading">
-            <div className="section-title-row"><div><span>02</span><h2 id="product-heading">Products</h2></div><p>Built by {settings.displayName.split(" ")[0]}</p></div>
+            <div className="section-title-row"><div><span>02</span><h2 id="product-heading">Products &amp; guides</h2></div><p>Built by {settings.displayName.split(" ")[0]}</p></div>
             <div className="product-list">
               {activeProducts.map((product) => (
                 <TrackedLink className="product-card" href={product.url} key={product.id} targetId={`product:${product.id}`} target="_blank" rel="noreferrer">
@@ -139,7 +141,7 @@ export default async function Home() {
               ))}
               {barnx && featured.map(([title,description,url,state],index) => (
                 <TrackedLink className="bx-offer" key={url} href={url} targetId={"product:"+title.toLowerCase().replaceAll(" ","-")}>
-                  <span className={"bx-symbol mark-"+index} aria-hidden="true">{title[0]}</span>
+                  <span className={"bx-symbol mark-"+index} aria-hidden="true">{index===0?<CalendarDays/>:index===1?<Layers/>:<PenTool/>}</span>
                   <span><strong>{title}</strong><small>{state}</small><span>{description}</span></span><ArrowUpRight size={19}/>
                 </TrackedLink>
               ))}
