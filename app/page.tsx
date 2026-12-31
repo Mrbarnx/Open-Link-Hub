@@ -48,6 +48,14 @@ export default async function Home() {
   const barnx = settings.githubUrl.replace(/\/$/, "").toLowerCase() === "https://github.com/mrbarnx";
   const activeLinks = links.filter(item => item.isActive && (!barnx || item.url.toLowerCase().replace(/\/$/, "") !== settings.githubUrl.toLowerCase().replace(/\/$/, "")))
     .sort((a,b) => barnx ? Number(b.title === "Start a project") - Number(a.title === "Start a project") : 0);
+  const agency = "https://barnixagency.site/agency/";
+  if (barnx && !activeLinks.some(link => link.url.replace(/\/$/, "") === agency.slice(0,-1))) {
+    activeLinks.splice(1, 0, {
+      id: "barnix-agency", title: "Hire BARNIX", icon: "briefcase", url: agency,
+      description: "My independent agency for websites, apps, launch films and automation.",
+      isActive: true, sortOrder: 1,
+    });
+  }
   const activeProducts = products.filter(item => item.isActive);
   const featured = [
     ["CutDispatch", "Turn a folder of clips into a publishing schedule.", "https://cutdispatch.online/", "Pilot"],
