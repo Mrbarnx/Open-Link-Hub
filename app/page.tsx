@@ -59,7 +59,7 @@ export default async function Home() {
   const activeProducts = products.filter(item => item.isActive);
   const featured = [
     ["CutDispatch", "Turn a folder of clips into a publishing schedule.", "https://cutdispatch.online/", "Pilot"],
-    ["Barnx Relay", "Send a clip from your phone. Find it on your PC with the reason you saved it.", portfolio + "/relay", "Windows pilot"],
+    ["Barnx Relay", "Save a clip and your question together. Find both on your PC.", "https://relay.barnx.xyz/", "Windows pilot"],
     ["Beyond AI Slop", "Turn a generic AI draft into work that sounds like you.", "https://content.barnx.xyz/", "Preview"],
   ].filter(([, ,url]) => !products.some(p => p.url.replace(/\/$/,"") === url.replace(/\/$/,"")));
   // Keep new edits from the profile admin intact.

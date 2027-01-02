@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barnx Relay · A study inbox for Windows</title>
+<meta name="description" content="Save a clip, a question and your notes in one place on your Windows PC. See a working example before asking about setup.">
+<link rel="canonical" href="https://relay.barnx.xyz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23193fee' width='32' height='32' rx='7'/%3E%3Cpath fill='white' d='M5 8h9l3 3h10v13H5z'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}body{margin:0}a{text-decoration:none}a:hover{text-decoration:underline}button{font:inherit}
+.page{--ink:#121f38;--blue:#193fee;background:#f9f8f3;color:var(--ink);padding:12px max(6vw,calc((100vw - 1220px)/2)) 52px;font-family:Arial,sans-serif}
+.brand,.brand strong,.controls,.controls button,.page .action,.flap,.page footer{display:flex;align-items:center;gap:12px}
+.brand,.controls,.flap{justify-content:space-between}
+.brand{border-bottom:1px solid #16244233;padding:16px 0;font-size:14px}
+.brand strong,.flap b,.page footer strong{font-size:23px;letter-spacing:-.055em}
+.brand svg,.page a{color:var(--blue)}
+.page small{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.hero,.setup{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:clamp(38px,5vw,84px) auto}
+.hero>section:first-child small{color:var(--blue)}
+.hero h1,.page h2{font:600 clamp(48px,6.35vw,91px)/1 Arial,sans-serif;letter-spacing:-.078em;margin:26px 0}
+.hero em{color:var(--blue);font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}
+.page h2{font-size:clamp(36px,3.9vw,58px)}
+.page p{font:400 clamp(17px,1.44vw,21px)/1.5 Arial;max-width:40ch;margin:0 0 30px}
+.page .action,.controls button{width:fit-content;min-height:46px;padding:15px 23px;border-radius:48px;background:var(--blue);color:white;font:600 16px/1.3 Arial;border:0;cursor:pointer}
+.page :is(a,button,summary):focus-visible{outline:3px solid #ef6612;outline-offset:5px}
+.demo{container-type:inline-size;min-width:0}
+.sleeve{position:relative;aspect-ratio:1.14;isolation:isolate;margin-bottom:6%;filter:drop-shadow(0 12px 9px #11225118)}
+.sleeve:before,.flap,.paper,.frame{position:absolute;border-radius:3cqw;box-shadow:0 1.2cqw 2cqw #13264624}
+.sleeve:before{content:"";inset:25% 6% 0;background:#0e289d;clip-path:polygon(0 0,31% 0,39% 9%,100% 9%,100% 100%,0 100%)}
+.frame{width:78%;left:5%;top:5%;background:#14213b;padding:2%;transform:rotate(-9deg);overflow:hidden}
+.frame svg{display:block;border-radius:1.6cqw}
+.paper{top:31%;right:3%;width:72%;height:56%;background:#fffdf7;padding:5%;transform:rotate(7deg);background-image:repeating-linear-gradient(transparent 0 5.8cqw,#20326a12 5.8cqw 6cqw);border:1px solid #2330531c}
+.paper small{display:block;font-size:2.45cqw;color:var(--blue)}
+.paper strong{display:block;font:600 5.2cqw/1.06 Arial;letter-spacing:-.05em;margin:3cqw 0}
+.paper p{font:400 3.35cqw/1.35 Arial}
+.flap{inset:72% 4% 0;background:linear-gradient(170deg,#365dff,#1137e9 70%);border-top:2px solid #6e94ff;color:white;padding:0 6%;box-shadow:0 1.6cqw 2.3cqw #06124930;transform:perspective(480px) rotateX(-8deg);transform-origin:bottom}
+.flap:before{content:"";position:absolute;width:14%;height:4%;top:9%;left:43%;background:#ffffff80;border-radius:4px}
+.flap b{font-size:5cqw}.flap span{font-size:4cqw}
+.sleeve[data-study=true] .paper{transform:translate(-14%,-34%) rotate(-2deg);height:64%}
+.sleeve[data-study=true] .frame{transform:translate(12%,0) rotate(7deg)}
+.controls{padding:0 5%}.controls small{letter-spacing:.04em}.controls button{font-size:14px;padding:12px 16px;background:var(--ink)}
+.setup{background:var(--ink);color:white;border-radius:24px;padding:6%;scroll-margin-top:110px}
+.setup span{font-size:17px;letter-spacing:0}
+.setup p{font-size:17px;color:#dce1ea;margin:0}
+.setup .action{margin-top:20px;background:#ffb785;color:var(--ink)}
+.faq{max-width:800px;margin:80px auto}
+.faq details{border-bottom:1px solid #bfc4ca;padding:10px 0 16px;line-height:1.65}
+.faq summary{font-weight:600;font-size:19px;padding:14px 0;cursor:pointer}
+.page footer{flex-wrap:wrap;gap:20px;border-top:1px solid #bfc4ca;padding-top:32px}
+.page footer strong{margin-right:auto}
+@media(max-width:840px){.hero,.setup{grid-template-columns:1fr;gap:38px}.page{padding-top:4px}.setup{padding:26px}.hero h1{font-size:min(13.3vw,80px)}.demo{width:min(100%,520px);margin:auto}.controls{padding:0}.controls button{font-size:13px;padding:10px 12px;gap:5px}.controls small{font-size:10px}.brand strong{font-size:19px}.page footer strong{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+ .paper,.frame,.flap{transition:transform .58s cubic-bezier(.22,1,.36,1),height .55s}
+ .paper>div,.title{animation:land .65s cubic-bezier(.22,1,.36,1) backwards}
+ .action,.controls button{transition:transform .2s}
+ .action:hover,.controls button:hover{transform:translateY(-3px)}
+ @keyframes land{from{transform:translateY(25px);opacity:0}}
+}
+
+.brand strong:before{content:"";background:#193fee;width:26px;height:21px;clip-path:polygon(0 0,38% 0,52% 16%,100% 16%,100% 100%,0 100%);border-radius:3px}
+@media(max-width:430px){.page .brand{font-size:12px}.page .action{font-size:14px;padding:13px 16px}.controls{flex-wrap:wrap}.controls button{font-size:12px}.page h2{font-size:34px}}
+</style></head>
+<body class="page">
+<header class="brand"><strong>Barnx Relay</strong><a href="https://links.barnx.xyz/">All products ↗</a></header>
+<main>
+<div class="hero">
+<section><small>Study inbox for Windows</small>
+<h1>Save a clip<br>with <em>your notes.</em></h1>
+<p>Keep links, screenshots and files beside the questions you had when you saved them. Find the example and your next step together on your PC.</p>
+<a class="action" href="#setup">See how setup works ↓</a></section>
+<section class="demo" aria-label="Example of a clip and study notes">
+<div class="sleeve" data-study="false"><div class="frame" aria-hidden="true"><svg viewBox="0 0 420 244" width="100%">
+     <defs>
+      <linearGradient id="dusk" x2="0" y2="1"><stop stopColor="#ff693d"/><stop offset=".68" stopColor="#ffcd84"/></linearGradient>
+      <filter id="grain"><feTurbulence baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
+     </defs>
+     <path fill="url(#dusk)" d="M0 0h420v244H0z"/>
+     <circle cx="309" cy="99" r="57" fill="#fff9d4"/>
+     <path fill="#cc5035" d="M0 131L68 95l73 31 56-21 68 26 38-14 37 6 80-36v157H0z"/>
+     <path fill="#6c3445" d="M0 97l34 15 53 28 39-5 31 14 67-6 32 10 71-10 93-39v140H0z"/>
+     <path fill="#191d39" d="M0 121l53 27 48 9 66 24 52 4 34 17 41-25 43-9 83-40v116H0z"/>
+     <path filter="url(#grain)" opacity=".26" d="M0 0h420v244H0z"/>
+     <text x="22" y="40" fill="white" font-family="monospace" font-size="15" letter-spacing="2">01 / TITLE TEST</text>
+     <text class="title" x="18" y="132" fill="#fffbe7" font-family="Georgia" font-style="italic" font-size="96">Dusk</text>
+    </svg></div>
+<div class="paper" aria-live="polite"><div><small>01 / Your question</small><strong>How do I make text slow down before it stops?</strong><p>Dusk.mp4 · Title animation</p></div></div>
+<div class="flap" aria-hidden="true"><b>Relay</b><span>▰ ▰ ▰ ▰</span></div></div>
+<div class="controls"><small>Example only</small><button type="button" aria-pressed="false">Open study brief →</button></div>
+</section></div>
+<section id="setup" class="setup"><div><small>Personal Windows setup</small>
+<h2>Try it with a file you already have.</h2>
+<p>We check your PC, set up the inbox and walk through saving and finding your first reference together.</p></div>
+<div><small>Proposed pilot price</small><h2>$49 <span>USD once</span></h2>
+<p>Setup for one PC. No monthly Relay fee. Check compatibility before you book. No payment today.</p>
+<a class="action" href="mailto:mrbarnx@gmail.com?subject=Barnx%20Relay%20pilot">Check my PC first ↗</a></div></section>
+<section class="faq"><h2>Before you join</h2><details><summary>What can I save?</summary>Notes, screenshots, files and accessible public HTTPS links. Some websites block downloads. Use a file you have permission to study when a link cannot be read.</details>
+   <details><summary>Can I send things from my phone?</summary>Telegram delivery is being tested separately. The pilot offer covers local Windows setup. Your PC must be running to process items.</details>
+   <details><summary>What stays on my computer?</summary>The local inbox stores your material and reports on your PC. Web requests reach the source website. Optional Telegram messages go through Telegram. Hosted storage and ongoing support are outside this setup.</details>
+   </section>
+</main>
+<footer><strong>Barnx Relay</strong><a href="https://barnixagency.site/">A product by BARNIX ↗</a><a href="mailto:mrbarnx@gmail.com">Contact ↗</a></footer>
+<script>
+const button=document.querySelector('button'),sleeve=document.querySelector('.sleeve'),note=document.querySelector('.paper')
+const original=note.innerHTML
+button.onclick=()=>{
+ const open=sleeve.dataset.study!=='true'
+ sleeve.dataset.study=String(open)
+ button.setAttribute('aria-pressed',String(open))
+ button.textContent=open?'Replay example ↺':'Open study brief →'
+ note.innerHTML=open?'<div><small>02 / Study brief</small><strong>Ease out the last frames.</strong><p>Keep the same distance. Slow the title near the end, then compare both versions.</p></div>':original
+}
+</script></body></html>
